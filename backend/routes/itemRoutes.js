@@ -2,6 +2,7 @@ const express = require("express");
 const { body, param, query, validationResult } = require("express-validator");
 
 const { authenticateUser } = require("../middleware/authMiddleware");
+const { verifyRequestOrigin } = require("../middleware/csrfMiddleware");
 const { uploadItemImages } = require("../middleware/uploadMiddleware");
 const {
     createItem,
@@ -162,6 +163,7 @@ router.get("/my-items", authenticateUser, getMyItems);
 
 router.post(
     "/:id/images",
+    verifyRequestOrigin,
     authenticateUser,
     validateItemId(),
     stopOnValidationErrors,

@@ -4,19 +4,13 @@ const cookieParser = require("cookie-parser");
 require("dotenv").config();
 
 const pool = require("./config/db");
+const frontendOrigins = require("./config/frontendOrigins");
 const authRoutes = require("./routes/authRoutes");
 const itemRoutes = require("./routes/itemRoutes");
 const claimRoutes = require("./routes/claimRoutes");
 const adminRoutes = require("./routes/adminRoutes");
 
 const app = express();
-const frontendOrigins = (
-    process.env.FRONTEND_ORIGINS ||
-    "http://localhost:3000,http://localhost:5173"
-)
-    .split(",")
-    .map((origin) => origin.trim())
-    .filter(Boolean);
 
 app.use(cors({
     origin: frontendOrigins,
