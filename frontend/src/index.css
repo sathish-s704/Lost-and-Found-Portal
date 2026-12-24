@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme {
+    --font-display: "Space Grotesk", sans-serif;
+    --font-sans: "DM Sans", sans-serif;
+    --color-brand-50: #f3f1ff;
+    --color-brand-100: #e8e4ff;
+    --color-brand-200: #d4ccff;
+    --color-brand-300: #b9aaff;
+    --color-brand-400: #9781f5;
+    --color-brand-500: #8068ed;
+    --color-brand-600: #6750e8;
+    --color-brand-700: #5540cc;
+    --color-brand-800: #4536a5;
+    --color-brand-900: #372b82;
+    --color-findit-violet: #a78bfa;
+    --color-findit-coral: #ff795d;
+    --color-findit-yellow: #ffc857;
+    --color-findit-teal: #18b89a;
+    --color-ink-950: #19172c;
+    --color-ink-800: #302d49;
+    --color-ink-600: #5e5a72;
+    --color-ink-400: #9692a5;
+    --color-surface: #f8f7ff;
+    --color-lilac: #eeeaff;
+    --color-mint: #dff7ee;
+    --color-peach: #fff0e8;
+}
+
+:root {
+    font-family: var(--font-sans);
+    color: var(--color-ink-950);
+    background: var(--color-surface);
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-optical-sizing: auto;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    min-width: 320px;
+    scroll-behavior: smooth;
+}
+
+body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+}
+
+button,
+a,
+input {
+    font: inherit;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+    color: #fff;
+    background: #6248e8;
+}
+
+:focus-visible {
+    outline: 3px solid #9382ff;
+    outline-offset: 3px;
+}
