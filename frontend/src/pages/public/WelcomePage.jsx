@@ -18,6 +18,7 @@ import {
     Sparkles,
     Wallet
 } from "lucide-react";
+import { Link } from "react-router-dom";
 import Button from "../../components/common/Button.jsx";
 import PageContainer from "../../components/layout/PageContainer.jsx";
 import api from "../../services/api.js";
@@ -240,13 +241,6 @@ function WelcomePage() {
         document.getElementById("recent-items")?.scrollIntoView({ behavior: "smooth" });
     };
 
-    const browseFoundItems = () => {
-        setLoading(true);
-        setError("");
-        setSearchValue("");
-        setFilters({ search: "", category: "", type: "found" });
-    };
-
     return (
         <>
             <section className="relative isolate overflow-hidden pb-16 pt-12 sm:pb-24 sm:pt-16 lg:pb-28 lg:pt-20">
@@ -272,11 +266,11 @@ function WelcomePage() {
                             FindIt brings people and misplaced belongings closer together, one thoughtful community report at a time.
                         </p>
                         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                            <Button as="a" className="bg-gradient-to-r from-brand-600 to-[#8066EE] shadow-brand-600/25 hover:from-brand-700 hover:to-[#7056DC]" href="#get-started" size="lg">
+                            <Button as={Link} className="bg-gradient-to-r from-brand-600 to-[#8066EE] shadow-brand-600/25 hover:from-brand-700 hover:to-[#7056DC]" size="lg" to="/report-item">
                                 Report Lost Item
                                 <ArrowRight aria-hidden="true" size={18} />
                             </Button>
-                            <Button as="a" className="border-0 bg-gradient-to-r from-[#FF795D] to-[#FFC857] text-ink-950 shadow-lg shadow-[#FF795D]/20 hover:from-[#F6674E] hover:to-[#F2A72F]" href="#recent-items" onClick={browseFoundItems} size="lg">
+                            <Button as={Link} className="border-0 bg-gradient-to-r from-[#FF795D] to-[#FFC857] text-ink-950 shadow-lg shadow-[#FF795D]/20 hover:from-[#F6674E] hover:to-[#F2A72F]" size="lg" to="/items?type=found">
                                 Browse Found Items
                                 <Search aria-hidden="true" size={17} />
                             </Button>

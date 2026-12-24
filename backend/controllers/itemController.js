@@ -76,37 +76,37 @@ const getItems = async (req, res) => {
         location,
         date
     } = matchedData(req, { locations: ["query"] });
-    const conditions = ["status = 'approved'"];
+    const conditions = ["items.status = 'approved'"];
     const values = [];
 
     if (type) {
         values.push(type);
-        conditions.push(`type = $${values.length}`);
+        conditions.push(`items.type = $${values.length}`);
     }
 
     if (category) {
         values.push(category);
-        conditions.push(`category = $${values.length}`);
+        conditions.push(`items.category = $${values.length}`);
     }
 
     if (location) {
         values.push(`%${location}%`);
-        conditions.push(`location ILIKE $${values.length}`);
+        conditions.push(`items.location ILIKE $${values.length}`);
     }
 
     if (date) {
         values.push(date);
-        conditions.push(`date_occurred = $${values.length}`);
+        conditions.push(`items.date_occurred = $${values.length}`);
     }
 
     if (search) {
         values.push(`%${search}%`);
         const searchParameter = `$${values.length}`;
         conditions.push(
-            `(title ILIKE ${searchParameter}
-              OR description ILIKE ${searchParameter}
-              OR category ILIKE ${searchParameter}
-              OR location ILIKE ${searchParameter})`
+            `(items.title ILIKE ${searchParameter}
+              OR items.description ILIKE ${searchParameter}
+              OR items.category ILIKE ${searchParameter}
+              OR items.location ILIKE ${searchParameter})`
         );
     }
 
@@ -121,11 +121,18 @@ const getItems = async (req, res) => {
             values
         );
         const result = await pool.query(
-            `SELECT id, title, description, type, category, location,
-                    date_occurred, status, reported_by, created_at
+            `SELECT items.id, items.title, items.description, items.type,
+                    items.category, items.location, items.date_occurred,
+                    items.status, items.reported_by, items.created_at,
+                    COALESCE((
+                        SELECT json_agg(item_image.image_url
+                                        ORDER BY item_image.created_at, item_image.id)
+                        FROM item_images AS item_image
+                        WHERE item_image.item_id = items.id
+                    ), '[]'::json) AS images
              FROM items
              WHERE ${whereClause}
-             ORDER BY created_at DESC NULLS LAST, id DESC
+             ORDER BY items.created_at DESC NULLS LAST, items.id DESC
              LIMIT $${values.length + 1}
              OFFSET $${values.length + 2}`,
             [...values, limit, offset]

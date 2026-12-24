@@ -1,13 +1,13 @@
 import { useAuthStore } from "../store/authStore.js";
 
 function useAuth() {
-    return useAuthStore((state) => ({
-        user: state.user,
-        status: state.status,
-        setUser: state.setUser,
-        clearUser: state.clearUser,
-        setStatus: state.setStatus
-    }));
+    const user = useAuthStore((state) => state.user);
+    const status = useAuthStore((state) => state.status);
+    const setUser = useAuthStore((state) => state.setUser);
+    const clearUser = useAuthStore((state) => state.clearUser);
+    const setStatus = useAuthStore((state) => state.setStatus);
+
+    return { user, status, setUser, clearUser, setStatus };
 }
 
 export default useAuth;
